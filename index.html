@@ -82,11 +82,34 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 @media(max-width:760px){.heads{display:none}.strip{grid-template-columns:minmax(0,1fr);gap:6px;background:#ffffff14;padding:8px;border-radius:14px;margin-bottom:14px}.arrow{display:none}.cell::before{font-weight:600;margin-right:6px;white-space:nowrap}.strip .cell:first-child::before{content:"Reads:"}.strip .cell:last-child::before{content:"Produces:"}}
 @media(max-width:600px){.time{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
 @media(prefers-reduced-motion:no-preference){.strip{animation:in .5s ease both}.strip:nth-child(2){animation-delay:.08s}.strip:nth-child(3){animation-delay:.16s}.strip:nth-child(4){animation-delay:.24s}.strip:nth-child(5){animation-delay:.32s}.strip:nth-child(6){animation-delay:.4s}@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+/* interactive layer */
+nav{position:sticky;top:0;z-index:20;background:var(--bg)}
+nav .links a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+#themeBtn{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.picker button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.picker button:hover{color:var(--ink);border-color:var(--green)}
+.picker button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.js .case{display:none;border-top:0;margin-top:0;padding-top:0}
+.js .case.show{display:grid}
+.js .strip{cursor:pointer;border-radius:12px;transition:transform .15s ease}
+.js .strip:hover,.js .strip:focus-visible{transform:translateX(6px);outline:none}
+.js .strip:hover .agent,.js .strip:focus-visible .agent{box-shadow:0 0 0 3px var(--bandsoft)}
+.hint{font-size:14px;color:var(--bandsoft);margin-top:14px}
+.js .steps li{cursor:pointer;transition:border-color .15s ease}
+.js .steps li:hover{border-color:var(--green)}
+.js .steps li .body{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .3s ease}
+.js .steps li.open .body{max-height:300px;opacity:1}
+.js .steps li b::after{content:"+";float:right;color:var(--green);font-weight:700}
+.js .steps li.open b::after{content:"\2212"}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}.js .rv.in{opacity:1;transform:none}.js .bar i{transition:width .9s ease}.js .case.show{animation:in .35s ease both}}
 </style>
 
 <nav>
   <b>Mariam Khan</b>
   <div class="links"><a href="#results">Results</a><a href="#systems">Systems</a><a href="#cases">How I build</a><a href="#ops">Operations</a><a href="#contact">Contact</a></div>
+  <button id="themeBtn" type="button" aria-label="Switch between light and dark">Dark mode</button>
 </nav>
 
 <header class="band">
@@ -295,3 +318,61 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
   el.innerHTML=rows.map(r=>`<div class="strip"><div class="cell">${r.reads}</div><div class="arrow"></div><div class="agent"><b>${r.name}<span class="tag ${r.s==='beta'?'beta':''}">${r.s==='beta'?'Pilot':'Live'}</span></b><small>${r.what}</small></div><div class="arrow"></div><div class="cell">${r.out}</div></div>`).join('');
 }
 </script>
+<script>
+(function(){
+  var d=document, root=d.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // theme toggle
+  var tb=d.getElementById('themeBtn');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){tb.textContent=isDark()?'Light mode':'Dark mode'}
+  if(tb){label();tb.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');label()})}
+  // case picker
+  var cases=[].slice.call(d.querySelectorAll('#cases .case'));
+  if(cases.length){
+    var pick=d.createElement('div');pick.className='picker';pick.setAttribute('role','tablist');pick.setAttribute('aria-label','Choose a build');
+    cases[0].parentNode.insertBefore(pick,cases[0]);
+    var btns=cases.map(function(c,i){
+      var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');
+      b.textContent=c.querySelector('h3').textContent.split(':')[0];
+      b.addEventListener('click',function(){show(i)});pick.appendChild(b);return b});
+    function show(i){cases.forEach(function(c,j){c.classList.toggle('show',j===i);btns[j].setAttribute('aria-selected',j===i?'true':'false')});
+      [].forEach.call(cases[i].querySelectorAll('.bar i'),function(el){var w=el.dataset.w||el.style.width;el.dataset.w=w;if(reduce)return;el.style.width='0';requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.width=w})})})}
+    show(0);
+    // steps open on click
+    [].forEach.call(d.querySelectorAll('#cases .steps'),function(ol){
+      [].forEach.call(ol.children,function(li,k){
+        var b=li.querySelector('b'),sp=d.createElement('span');sp.className='body';
+        while(b.nextSibling)sp.appendChild(b.nextSibling);li.appendChild(sp);
+        li.tabIndex=0;li.setAttribute('role','button');
+        function tog(){li.classList.toggle('open')}
+        li.addEventListener('click',tog);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+        if(k===0)li.classList.add('open')})});
+    // board rows jump to their build
+    var map=[0,1,2,3,3,4,5];
+    [].forEach.call(d.querySelectorAll('#rows .strip'),function(r,i){
+      if(map[i]===undefined)return;r.tabIndex=0;r.setAttribute('role','button');
+      function go(){show(map[i]);d.getElementById('cases').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+      r.addEventListener('click',go);r.addEventListener('keydown',function(e){if(e.key==='Enter'){go()}})});
+    var rows=d.getElementById('rows');if(rows){var h=d.createElement('p');h.className='hint';h.textContent='Click any agent to see how it was built.';rows.parentNode.insertBefore(h,rows.nextSibling)}
+  }
+  // count-up and reveal
+  function count(el){var m=el.textContent.trim().match(/^([^\d]*)([\d,]+(?:\.\d+)?)([^\d]*)$/);if(!m||reduce)return;
+    var end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].indexOf(',')>-1,t0=null;
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1),v=end*(1-Math.pow(1-p,3));
+      var txt=dec?v.toFixed(dec):Math.round(v).toString();if(comma)txt=txt.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+      el.textContent=m[1]+txt+m[3];if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f)}
+  var rv=[].slice.call(d.querySelectorAll('.fact,.win,.panel,.total'));
+  if('IntersectionObserver' in window){
+    rv.forEach(function(e){e.classList.add('rv')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');var st=e.target.querySelector('strong');if(st)count(st);io.unobserve(e.target)})},{threshold:.25});
+    rv.forEach(function(e){io.observe(e)});
+    // nav highlight
+    var links=[].slice.call(d.querySelectorAll('nav .links a'));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var t=d.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
+  }
+})();
+</script>
+
