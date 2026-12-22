@@ -1,0 +1,297 @@
+<title>Mariam Khan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT name and proof numbers on top, the agent wiring board on an ink-blue band, then build stories, then the operator side */
+:root{--bg:#ffffff;--ink:#111a2e;--soft:#4b5568;--green:#2a4fb0;--deep:#1d3b8a;--mist:#eef3fb;--line:#d6dfee;--card:#ffffff;--band:#14294f;--onband:#ffffff;--bandsoft:#b9c8e6;--cellbg:#223a6c;--agentbg:#ffffff;--agentink:#14294f;--agentsub:#4b5d86}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0c1424;--ink:#e8eefb;--soft:#a7b3cc;--green:#7ea2ff;--deep:#5b7fe0;--mist:#121d33;--line:#24324f;--card:#101a2e;--band:#172a50;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1424;--ink:#e8eefb;--soft:#a7b3cc;--green:#7ea2ff;--deep:#5b7fe0;--mist:#121d33;--line:#24324f;--card:#101a2e;--band:#172a50;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;text-wrap:balance;margin-bottom:14px}
+h3{font-size:21px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav .links a{text-decoration:none;color:var(--soft);padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{font-size:19px;color:var(--soft);margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact span{color:var(--soft);font-size:14px}
+.asof{font-size:13px;color:var(--soft);margin-top:10px}
+.board{background:var(--band);color:var(--onband)}
+.board h2{color:var(--onband)}
+.board .sub{color:var(--bandsoft);margin-bottom:22px}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px}
+.cell{background:var(--cellbg);color:var(--onband);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.35;height:100%;display:flex;align-items:center}
+.agent{background:var(--agentbg);color:var(--agentink);border-radius:10px;padding:12px 16px;height:100%}
+.agent b{font-family:"Space Grotesk",sans-serif;font-size:20px;display:block}
+.agent small{font-size:13px;color:var(--agentsub)}
+.arrow{width:28px;height:2px;background:var(--onband);position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--onband);border-right:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle;background:#dbe6fb;color:#14294f}
+.tag.beta{background:#ffe9a8}
+.heads{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.1fr) 28px minmax(0,1fr);gap:10px;font-size:14px;font-weight:600;color:var(--bandsoft);margin-bottom:8px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 56px;border-top:1px solid var(--line);padding-top:36px;margin-top:36px}
+.case:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.case .meta{color:var(--soft);font-size:15px}
+.stack-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stack-list span{background:var(--mist);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps li b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:2px}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.time div{background:var(--mist);border-radius:10px;padding:10px;text-align:center}
+.time strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time span{font-size:13px;color:var(--soft)}
+.bars{display:grid;gap:8px;margin:16px 0 6px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--green)}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bar span{color:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.panel{background:var(--card);border-radius:14px;padding:20px}
+.panel ul{margin:8px 0 0;padding-left:18px}
+.panel li{margin-bottom:6px}
+.contact{background:var(--band);color:#ffffff}
+.contact h2{color:#ffffff}
+.contact p{color:#d3ddf0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#ffffff;color:#14294f;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:#ffffff;border:1px solid #ffffff66}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.win strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,3.6vw,44px);line-height:1;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.win b{display:block;margin-bottom:4px}
+.win span{color:var(--soft);font-size:15px}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.total strong{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.total span{color:var(--soft)}
+@media(max-width:900px){.hero,.case{grid-template-columns:minmax(0,1fr)}.grid3,.wins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.heads{display:none}.strip{grid-template-columns:minmax(0,1fr);gap:6px;background:#ffffff14;padding:8px;border-radius:14px;margin-bottom:14px}.arrow{display:none}.cell::before{font-weight:600;margin-right:6px;white-space:nowrap}.strip .cell:first-child::before{content:"Reads:"}.strip .cell:last-child::before{content:"Produces:"}}
+@media(max-width:600px){.time{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
+@media(prefers-reduced-motion:no-preference){.strip{animation:in .5s ease both}.strip:nth-child(2){animation-delay:.08s}.strip:nth-child(3){animation-delay:.16s}.strip:nth-child(4){animation-delay:.24s}.strip:nth-child(5){animation-delay:.32s}.strip:nth-child(6){animation-delay:.4s}@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+
+<nav>
+  <b>Mariam Khan</b>
+  <div class="links"><a href="#results">Results</a><a href="#systems">Systems</a><a href="#cases">How I build</a><a href="#ops">Operations</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>A retention strategist who writes and deploys her own AI agents.</h1>
+      <p class="lead">I spent three years as COO of a 30+ person retention agency running email and SMS for 52 e-commerce brands across the US, UK and Australia. In 2026 I designed, coded and shipped the agency's AI layer myself, and switched off our entire no-code automation stack.</p>
+    </div>
+    <div>
+      <div class="facts">
+        <div class="fact"><strong>3,477</strong><span>copy and design reviews by the QA agent in 3 weeks</span></div>
+        <div class="fact"><strong>1,625</strong><span>reviews rejected with must-fix notes before the client saw the email</span></div>
+        <div class="fact"><strong>$0.17</strong><span>average AI cost per review</span></div>
+        <div class="fact"><strong>12 → 0</strong><span>Make scenarios, all replaced or retired</span></div>
+      </div>
+      <p class="asof">Figures from the QA agent's own logs, 27 Oct to 16 Nov 2026.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="results" style="background:var(--mist)">
+  <div class="wrap">
+    <h2>What the operation delivers</h2>
+    <div class="total"><strong>50+</strong><span>e-commerce brands I ran delivery for, across the US, UK and Australia. A few of their results:</span></div>
+    <div class="wins">
+      <div class="win"><strong>$1M+ / month</strong><b>A DTC brand launched this year</b><span>Over half of the store's total revenue now comes from email, with flows bringing in about $900k a month.</span></div>
+      <div class="win"><strong>3x in a month</strong><b>A fast-growing new brand</b><span>Email revenue went from about $350k in September to over $1M in October, and kept climbing in November.</span></div>
+      <div class="win"><strong>21% → 39%</strong><b>A custom printing brand</b><span>Email's share of total store revenue nearly doubled, with email revenue up 4x year over year.</span></div>
+      <div class="win"><strong>33% → 58%</strong><b>A niche equine feed brand</b><span>Email went from a third to more than half of store revenue, with email revenue up 3.6x year over year.</span></div>
+      <div class="win"><strong>2.3x</strong><b>A home decor brand</b><span>Flow revenue more than doubled year over year, and email's share of revenue went from 12% to 25%.</span></div>
+      <div class="win"><strong>6% → 23%</strong><b>An online food store</b><span>Email grew from a side channel to almost a quarter of revenue, with email revenue up 6x year over year.</span></div>
+    </div>
+    <p class="asof">Klaviyo-attributed revenue, October 2026 against October 2025 unless noted. Brand names withheld.</p>
+  </div>
+</section>
+
+<section class="band board" id="systems">
+  <div class="wrap">
+    <h2>The agent board</h2>
+    <p class="sub">Written solo in Node.js and Python with Claude Code, deployed on Railway with Postgres, used every day by the whole team.</p>
+    <div class="heads"><span>Reads</span><span></span><span>Agent</span><span></span><span>Produces</span></div>
+    <div id="rows"></div>
+  </div>
+</section>
+
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2>How I build</h2>
+    <p style="color:var(--soft);margin-bottom:36px">Six builds, and the design calls behind them.</p>
+
+    <article class="case">
+      <div>
+        <h3>Copy and design QA agent: a reviewer that never skips a task</h3>
+        <p class="meta">ClickUp, Figma, Canva and Slack agent · Live on all 9 pods</p>
+        <p>Every email the agency sends passes a copy check and a design check before the client sees it. Human reviewers were the bottleneck, and the same mistakes kept coming back. It picks up each task the moment it moves to review, checks it against that brand's rules, its offer calendar and every past rejection, and passes or rejects it on the task with must-fix notes.</p>
+        <div class="stack-list"><span>ClickUp webhooks</span><span>Figma API</span><span>Canva</span><span>Slack Events</span><span>Postgres</span><span>Anthropic API</span></div>
+        <div class="bars" aria-label="Reviews per week">
+          <div class="bar"><span>Week 1</span><i style="width:28.5%"></i><em>547</em></div>
+          <div class="bar"><span>Week 2</span><i style="width:45.3%"></i><em>867</em></div>
+          <div class="bar"><span>Week 3</span><i style="width:100%"></i><em>1,916</em></div>
+        </div>
+        <p class="meta">Reviews per week as the agent rolled out to all 9 pods. Week 1 started on 27 Oct.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Comments before power</b>It started comment-only. It got permission to reject tasks only after I had checked its verdicts against human reviewers.</li>
+        <li><b>Every correction becomes a rule</b>Team members teach it with a one-line "learn:" comment on any task, and a nightly job turns new client Figma comments into rules. It has 205 so far, and quotes who asked for each one.</li>
+        <li><b>Check the right file</b>It once reviewed the 15 Nov design for a 17 Nov email. Now it matches the design to the email's date and ignores any frame older than the latest edit.</li>
+        <li><b>Ask it anything about a client</b>Anyone can tag it in Slack with a brand question and get an answer on the spot from that brand's rules, house rules and past rejections, with the rule number and who asked for it. If the answer is not in its notes, it routes the question to the creative lead instead of guessing.</li>
+        <li><b>It plans the day too</b>At 04:00 UK it posts each designer's and copywriter's list, moves overflow to whoever has room, and asks next morning about anything left undone.</li>
+        <li><b>Capped and tested</b>Daily spend caps drop automatically after Black Friday. Every fix adds a regression case, and no deploy ships unless they all pass.</li>
+      </ol>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Accountability bot: one place to see what's slipping</h3>
+        <p class="meta">Slack agent · Live</p>
+        <p>Client asks were slipping between account managers, and nobody at the top could see it until a client complained. The agent watches 44 internal and client channels across 9 pods, keeps one live list of every open ask, chases owners in their pod channel, and writes the reports leadership runs the week on.</p>
+        <div class="stack-list"><span>Slack Bolt</span><span>Postgres</span><span>Railway</span><span>Anthropic API</span><span>Model routing</span></div>
+        <div class="time">
+          <div><strong>44</strong><span>channels watched</span></div>
+          <div><strong>1 hr</strong><span>before a waiting client is flagged</span></div>
+          <div><strong>4</strong><span>standing reports to leadership</span></div>
+          <div><strong>~$50</strong><span>a month, all in</span></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Scoped to the right audience</b>The first spec nudged account managers directly. I pointed it at leadership instead, which removed most of the noise and the risk.</li>
+        <li><b>Reports leadership actually reads</b>A 19:30 UK digest every weekday, where each line is re-checked against ClickUp and its own thread before it posts. On Fridays, a scorecard per account manager and a relationship read per client from the client's own messages. Every morning at 11:00 UK, a check on who missed yesterday's task post or sign-off. On Fridays, an extra-hours log for HR.</li>
+        <li><b>Answers with receipts</b>Leadership can ask it anything about an ask or a client. Every answer carries the source channel, the time and a link, and it never promises to look later: it answers now or escalates.</li>
+        <li><b>A ladder, not a firehose</b>A chase asks where something is, then names the consequence, then escalates. It stops after 3 asks and only runs in working hours.</li>
+        <li><b>Corrections feed the next sweep</b>Notes added to the tracker apply on the next run, so the list gets more accurate the more people use it.</li>
+        <li><b>Cheap models for volume, strong ones for judgement</b>Haiku classifies thousands of messages a month. Opus only drafts and answers questions. That keeps the whole agent near $50 a month.</li>
+      </ol>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Live agency floor: who is free, at a glance</h3>
+        <p class="meta">Web app on Railway · Live since 12 Nov 2026</p>
+        <p>Account managers kept asking in Slack who was free and what each person was working on. A ClickUp dashboard was too flat to answer that at a glance. It is a "Find My" style map of the agency. Each person's pin sits in the zone where their work is right now: brief and copy, design, review and QA, with client, build and schedule, or available.</p>
+        <div class="stack-list"><span>Node.js</span><span>ClickUp webhooks</span><span>Slack</span><span>Postgres</span><span>Railway</span></div>
+        <div class="time">
+          <div><strong>6</strong><span>work zones</span></div>
+          <div><strong>4</strong><span>capacity tiers</span></div>
+          <div><strong>1</strong><span>tap to see a plate</span></div>
+          <div><strong>0</strong><span>manual updates</span></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Pins follow the work, not the job title</b>A designer reviewing a draft shows in Review, not Design. Tap a pin and the card flips to show capacity and today's plate.</li>
+        <li><b>No new habits for the team</b>Shift state comes from the clock-in and sign-off posts people already make in Slack. Plates come from the QA agent's daily lists and ClickUp status.</li>
+        <li><b>Available means really available</b>Room is counted from untouched tasks plus the slots that fit in the hours left on someone's shift. Anyone off shift goes in a separate strip, never in Available.</li>
+        <li><b>It shows when someone forgot to sign off</b>If a shift's hours are up with no sign-off, the pin turns dashed. Leadership never appears on the floor, so it stays a team tool.</li>
+      </ol>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Klaviyo build and QA agent: builds that check themselves</h3>
+        <p class="meta">Klaviyo build and QA agent · Live since 18 Nov 2026, rolling out across 50 client accounts</p>
+        <p>Every campaign and flow is built by hand in Klaviyo, then QA'd by a person before the client sees it. Our own QA logs showed the same failures every month: wrong links, wrong prices, missing alt text and wrong audiences. The agent builds the campaign from the approved copy and design, then checks every build before it goes to client review.</p>
+        <div class="stack-list"><span>Klaviyo API</span><span>Python</span><span>Headless Chrome</span><span>ClickUp</span><span>Anthropic API</span></div>
+        <div class="time">
+          <div><strong>~1,200</strong><span>emails a month in scope</span></div>
+          <div><strong>50</strong><span>client accounts in scope</span></div>
+          <div><strong>2</strong><span>screens checked per build: desktop 640 and phone 375</span></div>
+          <div><strong>72 of 114</strong><span>builds sent back by the reviewer in its first week</span></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Built from past failures</b>The checklist comes from our QA corrective-action log and last year's Black Friday lessons, not from a generic template.</li>
+        <li><b>Prices read like a customer reads them</b>It opens the live product page in a headless browser and reads the price off it. Feeds and maths drift; the page is what the customer sees.</li>
+        <li><b>A second agent reviews every build</b>Scoop, an independent reviewer that never sees how the email was built, screenshots it on desktop and phone, lays it next to the approved design, and checks it against every word on the task, the settings read back from Klaviyo (subject, preview, audience, exclusions, A/B) and the house rules. The builder cannot mark a build done without its PASS. In its first week it sent 72 of 114 builds back with fixes, like a preview line the copy never chose, a missing purchaser exclusion on a Black Friday send, and a design that quietly dropped a free-shipping line.</li>
+        <li><b>Code checks first, AI only for judgement</b>Links, alt text, audiences and send times are checked in code. The model only judges what code can't, and only changed emails are re-checked.</li>
+        <li><b>Honest about what it couldn't check</b>When a store rate-limits a link check, it reports it as "could not check", never as broken. It only picks up tasks newly moved to QA and never sweeps the backlog.</li>
+      </ol>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>To-do sweeps: nothing gets missed</h3>
+        <p class="meta">Scheduled agents · Live</p>
+        <p>Twice a day, agents read my calls, Slack, ClickUp comments and Drive, and turn anything I owe into a task. The founder now runs the same setup on his own account.</p>
+        <div class="stack-list"><span>Scheduled agents</span><span>ClickUp</span><span>Slack</span><span>Google Drive</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>Recall first, tidiness second</b>Missing a client promise costs far more than a duplicate task, so the sweeps are tuned to over-catch.</li>
+        <li><b>The bug: done tasks kept coming back</b>Both runs re-raised items I had already closed, because they only checked open tasks.</li>
+        <li><b>The fix: a ledger</b>Each run now reads a ledger of every source and topic already raised, whatever its status, and splits the day into non-overlapping windows. Duplicates stopped.</li>
+        <li><b>Safe by design</b>Read-only everywhere except my own task list. The sweeps never message anyone.</li>
+      </ol>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>OOO relay: out-of-office sync on a custom MCP server</h3>
+        <p class="meta">MCP server on Railway · Live</p>
+        <p>Every weekday at 9am London, a scheduled agent reads approved leave from the team's OOO canvas, mirrors it into a shared team calendar, and posts who is off and who covers. It needed to post as a Slack bot. The sandbox blocked Slack webhooks, and the standard Slack tool would have posted as me personally.</p>
+        <div class="stack-list"><span>MCP</span><span>Railway</span><span>Slack API</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>One narrow tool</b>The relay exposes a single tool that posts as the bot, nothing else.</li>
+        <li><b>Fails loudly</b>It refuses empty messages and returns a clear failure, so an agent can never think it posted when it did not.</li>
+        <li><b>Graceful fallback</b>If the relay is down, the routine DMs me the reminder instead, so nothing is lost.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="ops" style="background:var(--mist)">
+  <div class="wrap">
+    <h2>The operator side</h2>
+    <p style="color:var(--soft);margin-bottom:22px">The agents work because I know the operation they sit in.</p>
+    <div class="grid3">
+      <div class="panel"><h3>Team and structure</h3><ul><li>Run 30+ people in 9 client pods: account managers, designers, copywriters and builders</li><li>Redesigned account management into an Account Strategist role</li><li>Rebuilt ClickUp into per-role views with designer capacity caps</li></ul></div>
+      <div class="panel"><h3>Client onboarding</h3><ul><li>Onboarded 5 new brands in autumn 2026, each on the same 11-step runbook</li><li>Every brand starts with a full Klaviyo account audit and five documents: a brand strategy analysis, an onboarding checklist, a campaign calendar, a flow strategy and an account manager handover</li><li>Account manager, designer and copywriter assigned on actual capacity, not client count</li></ul></div>
+      <div class="panel"><h3>Hiring and training</h3><ul><li>Lead hiring from screening to final interviews as the team grew to 30+</li><li>Built a daily training plan for junior account managers, with decks per account manager</li><li>Designed a team recognition programme: peer kudos, wishlists and rewards</li></ul></div>
+      <div class="panel"><h3>Black Friday delivery</h3><ul><li>Run Black Friday across 52 brands, including weekend crews</li><li>One shared offer calendar for every client's dates, kept in sync from Slack daily</li><li>Daily work lists for every designer and copywriter, rebalanced each morning</li></ul></div>
+      <div class="panel"><h3>Client delivery</h3><ul><li>Hands-on Klaviyo: flows, segments, campaigns, forms, deliverability</li><li>Rebuilt full flow sets from scratch for new and existing clients</li><li>Out-of-office cover, escalations and client comms handled without gaps</li></ul></div>
+      <div class="panel"><h3>Data and decisions</h3><ul><li>Tested a consultant's diagnosis on 559 of 2,340 tasks before we acted. Copy, not intake, was the bottleneck at 34% of pipeline time</li><li>Redshift and BigQuery data layer, cohort-based SMS churn analysis</li><li>Audited and retired all 12 Make scenarios, including one that would have overwritten every client's calendar sheet</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Running a team that's outgrown its tools? Let's talk.</h2>
+    <p>I take on a few DTC brands for email and SMS on Klaviyo, and I build AI agents for agencies and ops teams. Remote from Islamabad, working UK and US hours.</p>
+    <div class="btns"><a class="btn" href="mailto:mariamkhanwork1@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/mariam-khan-/">LinkedIn</a></div>
+  </div>
+</section>
+
+<script>
+{
+  const rows=[
+    {reads:"Tasks moving to review, brand rules, offer calendar, Figma and Canva files",name:"Copy and design QA",what:"Reviews every email before the client sees it",out:"Pass or reject with must-fix notes, daily work lists, live brand answers in Slack",s:"live"},
+    {reads:"44 internal and client Slack channels",name:"Accountability bot",what:"Tracks, chases and reports",out:"Live ask tracker, waiting-client flags, nightly digest, Friday scorecards, missed sign-off check",s:"live"},
+    {reads:"ClickUp status, daily work lists, Slack clock-ins",name:"Live agency floor",what:"Capacity map of the whole team",out:"A map of where everyone's work sits right now, with capacity",s:"live"},
+    {reads:"Approved copy and design, Klaviyo accounts, live product pages",name:"Klaviyo build and QA",what:"Builds campaigns, then checks them",out:"Built campaigns, QA'd for links, prices, alt text and audiences",s:"live"},
+    {reads:"The built email, the design, the task and the Klaviyo settings",name:"Independent build reviewer",what:"A second check on every build, by an agent that didn't build it",out:"PASS, or fixes plus questions for the account manager",s:"live"},
+    {reads:"Calls, Slack, ClickUp comments, Drive",name:"To-do sweeps",what:"Two scheduled agents",out:"Deduplicated tasks via a source ledger",s:"live"},
+    {reads:"Team OOO canvas, scheduled agent requests",name:"OOO relay",what:"Leave sync and custom MCP server",out:"Team OOO calendar kept in sync, 9am reminders posted as a bot",s:"live"}
+  ];
+  const el=document.getElementById('rows');
+  el.innerHTML=rows.map(r=>`<div class="strip"><div class="cell">${r.reads}</div><div class="arrow"></div><div class="agent"><b>${r.name}<span class="tag ${r.s==='beta'?'beta':''}">${r.s==='beta'?'Pilot':'Live'}</span></b><small>${r.what}</small></div><div class="arrow"></div><div class="cell">${r.out}</div></div>`).join('');
+}
+</script>
